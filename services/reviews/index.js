@@ -5,7 +5,6 @@ import { ApolloServerPluginDrainHttpServer } from "@apollo/server/plugin/drainHt
 import { rateLimit } from "express-rate-limit";
 import express from "express";
 import http from "http";
-import { json } from "body-parser";
 import cors from "cors";
 import { parse } from "graphql";
 
@@ -138,7 +137,7 @@ async function startApolloServer(typeDefs, resolvers) {
   });
 
   await server.start();
-  app.use("/", cors(), json(), limiter, expressMiddleware(server));
+  app.use("/", cors(), express.json(), limiter, expressMiddleware(server));
 
   // Modified server startup
   const port = process.env.PORT || 4002;
