@@ -1,15 +1,13 @@
-const { ApolloServer } = require("@apollo/server");
-const { expressMiddleware } = require("@as-integrations/express5");
-const { buildSubgraphSchema } = require("@apollo/subgraph");
-const {
-  ApolloServerPluginDrainHttpServer,
-} = require("@apollo/server/plugin/drainHttpServer");
-const { rateLimit } = require("express-rate-limit");
-const express = require("express");
-const http = require("http");
-const { json } = require("body-parser");
-const cors = require("cors");
-const { parse } = require("graphql");
+import { ApolloServer } from "@apollo/server";
+import { expressMiddleware } from "@as-integrations/express5";
+import { buildSubgraphSchema } from "@apollo/subgraph";
+import { ApolloServerPluginDrainHttpServer } from "@apollo/server/plugin/drainHttpServer";
+import { rateLimit } from "express-rate-limit";
+import express from "express";
+import http from "http";
+import { json } from "body-parser";
+import cors from "cors";
+import { parse } from "graphql";
 
 const rateLimitTreshold = process.env.LIMIT || 5000;
 
