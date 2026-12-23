@@ -1,10 +1,10 @@
 const { ApolloServer } = require("@apollo/server");
-const { expressMiddleware } = require("@apollo/server/express4");
+const { expressMiddleware } = require("@as-integrations/express5");
 const { buildSubgraphSchema } = require("@apollo/subgraph");
 const {
   ApolloServerPluginDrainHttpServer,
 } = require("@apollo/server/plugin/drainHttpServer");
-const rateLimit = require("express-rate-limit");
+const { rateLimit } = require("express-rate-limit");
 const express = require("express");
 const http = require("http");
 const { json } = require("body-parser");
