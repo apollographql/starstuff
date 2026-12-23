@@ -1,7 +1,7 @@
 # syntax = docker/dockerfile:1
 
 # Adjust NODE_VERSION as desired
-ARG NODE_VERSION=20.11.1
+ARG NODE_VERSION=26.15.1
 ARG PORT=3000
 FROM node:${NODE_VERSION}-slim as base
 
